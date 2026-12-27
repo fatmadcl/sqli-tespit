@@ -1,0 +1,165 @@
+{
+  "best_model": "linsvm",
+  "best_reason": "Çapraz doğrulama F1 ortalamaları birbirine bir standart sapmadan (0.0007) daha yakın olan modeller (Lineer SVM, Random Forest) istatistiksel olarak ayırt edilemedi; bunların arasından tek sorgu tahmini en hızlı olan Lineer SVM (1.56 ms) seçildi. 5 katlı çapraz doğrulama F1: 0.9963 ± 0.0007 (diğerleri: Random Forest 0.9959, Lojistik Regresyon 0.9953, Multinomial Naive Bayes 0.9349). Test kümesinde F1 0.9969, recall 0.9951: 2262 saldırının 11 tanesi kaçırıldı, 3901 normal sorguda 3 yanlış alarm verildi.",
+  "explainer_model": "linsvm",
+  "n_train": 24650,
+  "n_test": 6163,
+  "models": {
+    "logreg": {
+      "key": "logreg",
+      "name": "Lojistik Regresyon",
+      "cv": {
+        "f1": {
+          "mean": 0.9952849061880492,
+          "std": 0.0008786163521193527
+        },
+        "precision": {
+          "mean": 0.9988876494339319,
+          "std": 0.0008605020344347315
+        },
+        "recall": {
+          "mean": 0.9917097141670407,
+          "std": 0.001564266147938341
+        },
+        "roc_auc": {
+          "mean": 0.9988256406479078,
+          "std": 0.0005188989669124856
+        }
+      },
+      "test": {
+        "accuracy": 0.9975661203959111,
+        "precision": 0.9991115059973346,
+        "recall": 0.9942528735632183,
+        "f1": 0.9966762685575006,
+        "roc_auc": 0.9992326663162612,
+        "pr_auc": 0.9991526426831339,
+        "tn": 3899,
+        "fp": 2,
+        "fn": 13,
+        "tp": 2249
+      },
+      "fit_seconds": 2.43702149996534,
+      "test_batch_ms": 471.2334999348968,
+      "latency_ms": 0.4771006666123867,
+      "n_features": 116562,
+      "model_mb": 1.353365
+    },
+    "linsvm": {
+      "key": "linsvm",
+      "name": "Lineer SVM",
+      "cv": {
+        "f1": {
+          "mean": 0.9963418884954056,
+          "std": 0.000713680481892449
+        },
+        "precision": {
+          "mean": 0.9990005501086199,
+          "std": 0.00041386688498104324
+        },
+        "recall": {
+          "mean": 0.9936991530988397,
+          "std": 0.0016259993245315424
+        },
+        "roc_auc": {
+          "mean": 0.9991062699569927,
+          "std": 0.000516713269587307
+        }
+      },
+      "test": {
+        "accuracy": 0.9977283790361837,
+        "precision": 0.9986690328305236,
+        "recall": 0.9951370468611848,
+        "f1": 0.9968999114260407,
+        "roc_auc": 0.9992692707734828,
+        "pr_auc": 0.999248231142365,
+        "tn": 3898,
+        "fp": 3,
+        "fn": 11,
+        "tp": 2251
+      },
+      "fit_seconds": 2.8638830999843776,
+      "test_batch_ms": 478.6702999845147,
+      "latency_ms": 1.5596290002577007,
+      "n_features": 116562,
+      "model_mb": 2.395022
+    },
+    "nb": {
+      "key": "nb",
+      "name": "Multinomial Naive Bayes",
+      "cv": {
+        "f1": {
+          "mean": 0.9348746145203094,
+          "std": 0.0035943195377903248
+        },
+        "precision": {
+          "mean": 0.8844014290720379,
+          "std": 0.006393442219117877
+        },
+        "recall": {
+          "mean": 0.9914884753641247,
+          "std": 0.0020578109434208096
+        },
+        "roc_auc": {
+          "mean": 0.9984867297634594,
+          "std": 0.00047462361050326087
+        }
+      },
+      "test": {
+        "accuracy": 0.951160149277949,
+        "precision": 0.8877026492684855,
+        "recall": 0.9924845269672856,
+        "f1": 0.9371738676685452,
+        "roc_auc": 0.9986821262135285,
+        "pr_auc": 0.9983216182200557,
+        "tn": 3617,
+        "fp": 284,
+        "fn": 17,
+        "tp": 2245
+      },
+      "fit_seconds": 2.181971199810505,
+      "test_batch_ms": 469.95829977095127,
+      "latency_ms": 1.1885990000640352,
+      "n_features": 116562,
+      "model_mb": 2.464873
+    },
+    "rf": {
+      "key": "rf",
+      "name": "Random Forest",
+      "cv": {
+        "f1": {
+          "mean": 0.9959490777864559,
+          "std": 0.0012779352965712103
+        },
+        "precision": {
+          "mean": 0.9996654868958587,
+          "std": 0.00044658811628015574
+        },
+        "recall": {
+          "mean": 0.9922622003548861,
+          "std": 0.002239736698474824
+        },
+        "roc_auc": {
+          "mean": 0.9995231081529898,
+          "std": 0.000470199023824889
+        }
+      },
+      "test": {
+        "accuracy": 0.9982151549570014,
+        "precision": 0.9995561473590768,
+        "recall": 0.995579133510168,
+        "f1": 0.997563676633444,
+        "roc_auc": 0.999757594631588,
+        "pr_auc": 0.9996832187441937,
+        "tn": 3900,
+        "fp": 1,
+        "fn": 10,
+        "tp": 2252
+      },
+      "fit_seconds": 3.8127713999710977,
+      "test_batch_ms": 973.7809000071138,
+      "latency_ms": 9.25399799986432,
+      "n_features": 20000,
+      "model_mb": 4.876559
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "satir": 30919,
+  "eksik_query": 0,
+  "sinif": {
+    "Normal (0)": 19537,
+    "SQLi (1)": 11382
+  },
+  "dengesizlik_orani": 1.716,
+  "uzunluk": {
+    "Normal (0)": {
+      "ortalama": 39.9,
+      "medyan": 35.0,
+      "maks": 5370
+    },
+    "SQLi (1)": {
+      "ortalama": 118.6,
+      "medyan": 85.0,
+      "maks": 456
+    }
+  },
+  "kalip_orani": {
+    "Normal (0)": {
+      "select": 55.9,
+      "from": 52.71,
+      "where": 22.44,
+      "union": 2.88,
+      "or": 1.86,
+      "and": 6.52,
+      "sleep": 0.1,
+      "benchmark": 0.0,
+      "--": 0.01,
+      "#": 0.04,
+      "'": 18.5,
+      "\"": 1.5,
+      ";": 2.99,
+      "=": 14.29,
+      "0x": 0.01,
+      "char": 0.01,
+      "concat": 0.02,
+      "information_schema": 0.0,
+      "drop": 0.13,
+      "insert": 1.16
+    },
+    "SQLi (1)": {
+      "select": 62.58,
+      "from": 34.19,
+      "where": 35.41,
+      "union": 19.5,
+      "or": 30.01,
+      "and": 42.49,
+      "sleep": 7.65,
+      "benchmark": 2.88,
+      "--": 34.88,
+      "#": 17.74,
+      "'": 46.65,
+      "\"": 29.14,
+      ";": 0.74,
+      "=": 80.97,
+      "0x": 10.79,
+      "char": 6.9,
+      "concat": 7.69,
+      "information_schema": 2.02,
+      "drop": 0.38,
+      "insert": 0.03
+    }
+  },
+  "imza_herhangi": {
+    "Normal (0)": 2.02,
+    "SQLi (1)": 88.3
+  },
+  "tekrar_birebir": 12,
+  "tekrar_norm": 103,
+  "celiskili": 2,
+  "bicimsel_iz": {
+    "Normal (0)": {
+      "'  (  ' (çift boşluklu parantez)": 0.8,
+      "' ( ' (tek boşluklu parantez)": 17.12,
+      "'(' bitişik parantez": 0.0,
+      "art arda 2+ boşluk": 26.03
+    },
+    "SQLi (1)": {
+      "'  (  ' (çift boşluklu parantez)": 65.97,
+      "' ( ' (tek boşluklu parantez)": 0.01,
+      "'(' bitişik parantez": 0.0,
+      "art arda 2+ boşluk": 94.81
+    }
+  },
+  "kisayol_dogruluk": 81.64,
+  "normal_icerik": {
+    "Normal (0)": {
+      "SQL deyimi içeren": 59.26,
+      "Yalnızca sayı": 5.12,
+      "SQL deyimi içermeyen (sayı hariç)": 35.61
+    },
+    "SQLi (1)": {
+      "SQL deyimi içeren": 62.66,
+      "Yalnızca sayı": 0.02,
+      "SQL deyimi içermeyen (sayı hariç)": 37.32
+    }
+  },
+  "arac_izi": {
+    "hex işaretçi 0x71…(sqlmap)": 6.9,
+    "rastgele 4 harf yorum (-- xxxx)": 0.9,
+    "'xxxx'='xxxx' kalıbı": 7.0,
+    "like 'xxxx' kalıbı": 7.0
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "tarih": "2026-12-27T21:35:23",
+  "tarayici": "Microsoft Edge (headless)",
+  "kontroller": [
+    {
+      "ad": "Sayfa açıldı ve API'ye bağlandı",
+      "gecti": true,
+      "bilgi": "Servis çalışıyor · Lineer SVM"
+    },
+    {
+      "ad": "4.1 Yazarken anlık değerlendirme (normal girdi → güvenli)",
+      "gecti": true,
+      "bilgi": "Güvenli görünüyor"
+    },
+    {
+      "ad": "4.1 Tehlikede görsel uyarı (kırmızı çerçeve + alarm ikonu)",
+      "gecti": true,
+      "bilgi": "class='input-wrap lvl-3 shake', alarm opaklığı=0.997148"
+    },
+    {
+      "ad": "4.2 Saldırı var/yok",
+      "gecti": true,
+      "bilgi": "SQL Injection saldırısı tespit edildi"
+    },
+    {
+      "ad": "4.2 Model güveni gösteriliyor",
+      "gecti": true,
+      "bilgi": "%100,0"
+    },
+    {
+      "ad": "4.2 Tehlike ciddiyeti gösteriliyor",
+      "gecti": true,
+      "bilgi": "Yüksek"
+    },
+    {
+      "ad": "4.2 Şüpheli unsurlar vurgulandı",
+      "gecti": true,
+      "bilgi": "vurgular=[\"' or '1'='1' --\"]"
+    },
+    {
+      "ad": "4.2 Kural imzaları listelendi",
+      "gecti": true,
+      "bilgi": "3 imza"
+    },
+    {
+      "ad": "4.2 Normal girdi doğru sonuç",
+      "gecti": true,
+      "bilgi": "Saldırı tespit edilmedi"
+    },
+    {
+      "ad": "4.3 Tüm modeller tabloda",
+      "gecti": true,
+      "bilgi": "4 satır"
+    },
+    {
+      "ad": "4.3 En az bir grafik çizildi",
+      "gecti": true,
+      "bilgi": "4 grafik"
+    },
+    {
+      "ad": "4.3 En iyi model ve seçilme nedeni",
+      "gecti": true,
+      "bilgi": "EN İYİ MODEL Lineer SVM"
+    },
+    {
+      "ad": "4.4 Tüm geçmiş listelendi",
+      "gecti": true,
+      "bilgi": "7 kayıt"
+    },
+    {
+      "ad": "4.4 Arama çalışıyor ('sleep', büyük/küçük harf duyarsız)",
+      "gecti": true,
+      "bilgi": "1 sonuç: [\"1' AND SLEEP(5)#\"]"
+    },
+    {
+      "ad": "4.4 Sonuç türüne göre filtre (SQLi)",
+      "gecti": true,
+      "bilgi": "4 SQLi kaydı"
+    },
+    {
+      "ad": "4.4 Sonuç türüne göre filtre (Güvenli)",
+      "gecti": true,
+      "bilgi": "3 güvenli kayıt"
+    },
+    {
+      "ad": "4.4 Geçmişten kayıt açma",
+      "gecti": true,
+      "bilgi": ""
+    },
+    {
+      "ad": "4.4 Geçmişi tamamen temizleme",
+      "gecti": true,
+      "bilgi": "Toplam 0 kayıt (0 SQLi, 0 güvenli) · gösterilen: 0"
+    },
+    {
+      "ad": "Tarayıcı konsolunda JavaScript hatası yok",
+      "gecti": true,
+      "bilgi": ""
+    }
+  ]
+}

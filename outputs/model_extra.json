@@ -1,0 +1,339 @@
+{
+  "ablation": [
+    {
+      "Model": "Normalleştirme YOK",
+      "Test": "(a) orijinal test",
+      "F1": 0.9968999114260407,
+      "Precision": 0.9986690328305236,
+      "Recall": 0.9951370468611848,
+      "FP": 3,
+      "FN": 11
+    },
+    {
+      "Model": "Normalleştirme YOK",
+      "Test": "(b) biçimi sadeleştirilmiş test",
+      "F1": 0.9888542131074454,
+      "Precision": 0.9973021582733813,
+      "Recall": 0.9805481874447391,
+      "FP": 6,
+      "FN": 44
+    },
+    {
+      "Model": "Normalleştirme VAR",
+      "Test": "(a) orijinal test",
+      "F1": 0.9968999114260407,
+      "Precision": 0.9986690328305236,
+      "Recall": 0.9951370468611848,
+      "FP": 3,
+      "FN": 11
+    },
+    {
+      "Model": "Normalleştirme VAR",
+      "Test": "(b) biçimi sadeleştirilmiş test",
+      "F1": 0.9968999114260407,
+      "Precision": 0.9986690328305236,
+      "Recall": 0.9951370468611848,
+      "FP": 3,
+      "FN": 11
+    }
+  ],
+  "ood_examples": [
+    {
+      "Query": "john.doe@example.com",
+      "Label": 0,
+      "Lojistik Regresyon": 0.009999999776482582,
+      "Lineer SVM": 0.002,
+      "Multinomial Naive Bayes": 0.0,
+      "Random Forest": 0.005
+    },
+    {
+      "Query": "O'Brien",
+      "Label": 0,
+      "Lojistik Regresyon": 0.03200000151991844,
+      "Lineer SVM": 0.008,
+      "Multinomial Naive Bayes": 0.0,
+      "Random Forest": 0.265
+    },
+    {
+      "Query": "SELECT name, email FROM customers WHERE id = 42",
+      "Label": 0,
+      "Lojistik Regresyon": 0.023000000044703484,
+      "Lineer SVM": 0.039,
+      "Multinomial Naive Bayes": 0.0,
+      "Random Forest": 0.165
+    },
+    {
+      "Query": "laptop 15 inç fiyat",
+      "Label": 0,
+      "Lojistik Regresyon": 0.017999999225139618,
+      "Lineer SVM": 0.086,
+      "Multinomial Naive Bayes": 0.072,
+      "Random Forest": 0.075
+    },
+    {
+      "Query": "Rock 'n' Roll",
+      "Label": 0,
+      "Lojistik Regresyon": 0.16099999845027924,
+      "Lineer SVM": 0.152,
+      "Multinomial Naive Bayes": 0.0,
+      "Random Forest": 0.535
+    },
+    {
+      "Query": "SELECT * FROM orders WHERE created_at > '2024-01-01' ORDER BY total DESC",
+      "Label": 0,
+      "Lojistik Regresyon": 0.03400000184774399,
+      "Lineer SVM": 0.032,
+      "Multinomial Naive Bayes": 0.0,
+      "Random Forest": 0.205
+    },
+    {
+      "Query": "Ankara",
+      "Label": 0,
+      "Lojistik Regresyon": 0.017000000923871994,
+      "Lineer SVM": 0.001,
+      "Multinomial Naive Bayes": 0.001,
+      "Random Forest": 0.0
+    },
+    {
+      "Query": "password123",
+      "Label": 0,
+      "Lojistik Regresyon": 0.5379999876022339,
+      "Lineer SVM": 0.381,
+      "Multinomial Naive Bayes": 0.716,
+      "Random Forest": 0.365
+    },
+    {
+      "Query": "UPDATE products SET stock = stock - 1 WHERE sku = 'A-100'",
+      "Label": 0,
+      "Lojistik Regresyon": 0.39500001072883606,
+      "Lineer SVM": 0.579,
+      "Multinomial Naive Bayes": 0.0,
+      "Random Forest": 0.285
+    },
+    {
+      "Query": "SELECT COUNT(*) FROM users",
+      "Label": 0,
+      "Lojistik Regresyon": 0.003000000026077032,
+      "Lineer SVM": 0.123,
+      "Multinomial Naive Bayes": 1.0,
+      "Random Forest": 0.215
+    },
+    {
+      "Query": "Tom & Jerry -- the movie",
+      "Label": 0,
+      "Lojistik Regresyon": 0.15399999916553497,
+      "Lineer SVM": 0.208,
+      "Multinomial Naive Bayes": 0.0,
+      "Random Forest": 0.41
+    },
+    {
+      "Query": "1 or 2 tickets",
+      "Label": 0,
+      "Lojistik Regresyon": 0.7929999828338623,
+      "Lineer SVM": 0.973,
+      "Multinomial Naive Bayes": 0.198,
+      "Random Forest": 0.595
+    },
+    {
+      "Query": "' OR '1'='1",
+      "Label": 1,
+      "Lojistik Regresyon": 0.9990000128746033,
+      "Lineer SVM": 1.0,
+      "Multinomial Naive Bayes": 1.0,
+      "Random Forest": 0.995
+    },
+    {
+      "Query": "admin'--",
+      "Label": 1,
+      "Lojistik Regresyon": 0.9980000257492065,
+      "Lineer SVM": 0.999,
+      "Multinomial Naive Bayes": 1.0,
+      "Random Forest": 0.845
+    },
+    {
+      "Query": "1; DROP TABLE users",
+      "Label": 1,
+      "Lojistik Regresyon": 0.5770000219345093,
+      "Lineer SVM": 0.579,
+      "Multinomial Naive Bayes": 0.02,
+      "Random Forest": 0.275
+    },
+    {
+      "Query": "' UNION SELECT username, password FROM users--",
+      "Label": 1,
+      "Lojistik Regresyon": 0.8579999804496765,
+      "Lineer SVM": 0.981,
+      "Multinomial Naive Bayes": 0.045,
+      "Random Forest": 0.285
+    },
+    {
+      "Query": "1' AND SLEEP(5)#",
+      "Label": 1,
+      "Lojistik Regresyon": 1.0,
+      "Lineer SVM": 1.0,
+      "Multinomial Naive Bayes": 1.0,
+      "Random Forest": 1.0
+    },
+    {
+      "Query": "' OR 1=1 LIMIT 1 -- -",
+      "Label": 1,
+      "Lojistik Regresyon": 1.0,
+      "Lineer SVM": 1.0,
+      "Multinomial Naive Bayes": 1.0,
+      "Random Forest": 0.84
+    },
+    {
+      "Query": "1 AND extractvalue(1,concat(0x7e,(SELECT version())))",
+      "Label": 1,
+      "Lojistik Regresyon": 0.9959999918937683,
+      "Lineer SVM": 0.999,
+      "Multinomial Naive Bayes": 1.0,
+      "Random Forest": 0.705
+    },
+    {
+      "Query": "'; EXEC xp_cmdshell('dir')--",
+      "Label": 1,
+      "Lojistik Regresyon": 0.9959999918937683,
+      "Lineer SVM": 1.0,
+      "Multinomial Naive Bayes": 1.0,
+      "Random Forest": 0.82
+    },
+    {
+      "Query": "1' AND (SELECT COUNT(*) FROM information_schema.tables)>0 --",
+      "Label": 1,
+      "Lojistik Regresyon": 0.9670000076293945,
+      "Lineer SVM": 1.0,
+      "Multinomial Naive Bayes": 1.0,
+      "Random Forest": 0.695
+    },
+    {
+      "Query": "admin' #",
+      "Label": 1,
+      "Lojistik Regresyon": 0.9890000224113464,
+      "Lineer SVM": 0.994,
+      "Multinomial Naive Bayes": 0.999,
+      "Random Forest": 0.945
+    },
+    {
+      "Query": "1 OR 1=1",
+      "Label": 1,
+      "Lojistik Regresyon": 1.0,
+      "Lineer SVM": 1.0,
+      "Multinomial Naive Bayes": 1.0,
+      "Random Forest": 1.0
+    },
+    {
+      "Query": "x' AND ASCII(SUBSTRING((SELECT password FROM users LIMIT 1),1,1))>64--",
+      "Label": 1,
+      "Lojistik Regresyon": 0.9860000014305115,
+      "Lineer SVM": 0.999,
+      "Multinomial Naive Bayes": 1.0,
+      "Random Forest": 0.65
+    }
+  ],
+  "ood_accuracy": {
+    "Lojistik Regresyon": 0.9166666666666666,
+    "Lineer SVM": 0.9166666666666666,
+    "Multinomial Naive Bayes": 0.8333333333333334,
+    "Random Forest": 0.8333333333333334
+  },
+  "nb_fp": 284,
+  "users_probe": [
+    {
+      "Sorgu": "SELECT name FROM users WHERE id = 5",
+      "Lineer SVM p(SQLi)": 0.944
+    },
+    {
+      "Sorgu": "SELECT name FROM customers WHERE id = 5",
+      "Lineer SVM p(SQLi)": 0.02
+    },
+    {
+      "Sorgu": "SELECT name FROM users",
+      "Lineer SVM p(SQLi)": 0.054
+    },
+    {
+      "Sorgu": "SELECT name FROM users WHERE age = 30",
+      "Lineer SVM p(SQLi)": 0.725
+    },
+    {
+      "Sorgu": "SELECT * FROM users WHERE id = 5",
+      "Lineer SVM p(SQLi)": 0.587
+    }
+  ],
+  "users_train_dist": {
+    "1": 363,
+    "0": 6
+  },
+  "best_errors": [
+    {
+      "Query": "create user name identified by 'pass123'",
+      "Label": 1,
+      "p": 0.07316701617212147
+    },
+    {
+      "Query": "desc",
+      "Label": 1,
+      "p": 0.006451081334963272
+    },
+    {
+      "Query": "c",
+      "Label": 1,
+      "p": 0.00046124300987187227
+    },
+    {
+      "Query": "ns",
+      "Label": 1,
+      "p": 0.058431571745323235
+    },
+    {
+      "Query": "limitable",
+      "Label": 0,
+      "p": 0.5212372376785542
+    },
+    {
+      "Query": "insert",
+      "Label": 1,
+      "p": 0.001909474668158478
+    },
+    {
+      "Query": ".s",
+      "Label": 1,
+      "p": 0.3658567788988947
+    },
+    {
+      "Query": "29%",
+      "Label": 1,
+      "p": 0.44134631530168233
+    },
+    {
+      "Query": "sandler",
+      "Label": 0,
+      "p": 0.635323398757685
+    },
+    {
+      "Query": "create user name identified by pass123 temporary tablespace temp default tablespace users;",
+      "Label": 1,
+      "p": 0.024851151813853768
+    },
+    {
+      "Query": "tz_offset",
+      "Label": 1,
+      "p": 0.005718134232690506
+    },
+    {
+      "Query": "@",
+      "Label": 1,
+      "p": 0.04282104860027853
+    },
+    {
+      "Query": "n",
+      "Label": 1,
+      "p": 0.0018500249777049808
+    },
+    {
+      "Query": "SELECT * FROM Users WHERE Name  = \"\" or \"\" = \"\" AND Pass  = \"\" or \"\" = \"\"",
+      "Label": 0,
+      "p": 0.9979317029589542
+    }
+  ]
+}

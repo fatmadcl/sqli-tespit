@@ -1,0 +1,13 @@
+{
+  "ham_satir": 30919,
+  "bos_sonrasi": 30918,
+  "celiskili_metin": 2,
+  "tekrar_atilan": 95,
+  "temiz_satir": 30813,
+  "sinif_dagilimi": {
+    "0": 19504,
+    "1": 11309
+  },
+  "egitim": 24650,
+  "test": 6163
+}

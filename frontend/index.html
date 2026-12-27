@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLi Kalkanı — Makine Öğrenmesiyle SQL Injection Tespiti</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm0 2.2 6 2.2V11c0 4-2.6 7.7-6 8.9C8.6 18.7 6 15 6 11V6.4l6-2.2Z"/></svg>
+    <div>
+      <h1>SQLi Kalkanı</h1>
+      <p>Makine öğrenmesiyle SQL Injection tespiti</p>
+    </div>
+  </div>
+  <div class="status" id="apiStatus" aria-live="polite">Sunucuya bağlanılıyor…</div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" class="tab active" data-screen="input" aria-selected="true">1 · Girdi Analiz</button>
+  <button role="tab" class="tab" data-screen="result" aria-selected="false">2 · Analiz Sonuç</button>
+  <button role="tab" class="tab" data-screen="perf" aria-selected="false">3 · Model Performans</button>
+  <button role="tab" class="tab" data-screen="history" aria-selected="false">4 · Analiz Geçmişi</button>
+</nav>
+
+<main>
+  <!-- 4.1 GİRDİ ANALİZ -->
+  <section id="screen-input" class="screen active" role="tabpanel">
+    <div class="card">
+      <div class="card-head">
+        <h2>Sorgu girişi</h2>
+        <span class="hint">Yazarken her duraksamada hızlı kontrol (<code>/api/quick-check</code>) çalışır.</span>
+      </div>
+      <div class="input-wrap" id="inputWrap">
+        <textarea id="queryInput" rows="5" maxlength="5000" spellcheck="false"
+          placeholder="Bir form alanına girilen değeri veya SQL sorgusunu yazın, ör. admin' OR '1'='1"></textarea>
+        <div class="alarm" id="alarmIcon" aria-hidden="true" title="Tehlike">
+          <svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 2 1 21h22L12 2Zm0 4.5L19.5 19h-15L12 6.5ZM11 10v4h2v-4h-2Zm0 6v2h2v-2h-2Z"/></svg>
+        </div>
+      </div>
+      <div class="live" id="livePanel">
+        <div class="live-state" id="liveState">
+          <span class="dot"></span><span id="liveLabel">Girdi bekleniyor</span>
+        </div>
+        <div class="meter" aria-label="SQLi olasılığı">
+          <div class="meter-fill" id="liveMeter"></div>
+        </div>
+        <span class="live-prob" id="liveProb">—</span>
+        <div class="chips" id="liveSignals"></div>
+        <span class="muted small" id="liveTime"></span>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="analyzeBtn" disabled>Tam Analizi Başlat</button>
+        <span class="muted small">Kısayol: Ctrl + Enter</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>Örnek girdiler</h2>
+        <span class="hint">Tıklayınca kutuya yazılır. Bu örnekler veri setinde yok, geliştirme sırasında yapay zekâ asistanıyla hazırlandı.</span>
+      </div>
+      <div class="examples" id="examples"></div>
+    </div>
+  </section>
+
+  <!-- 4.2 ANALİZ SONUÇ -->
+  <section id="screen-result" class="screen" role="tabpanel">
+    <div class="empty" id="resultEmpty">
+      Henüz analiz yapılmadı. <button class="link" data-goto="input">Girdi Analiz</button> ekranından bir sorgu analiz edin
+      veya <button class="link" data-goto="history">geçmişten</button> bir kayıt seçin.
+    </div>
+    <div id="resultBody" hidden>
+      <div class="verdict" id="verdict">
+        <div class="verdict-icon" id="verdictIcon"></div>
+        <div>
+          <div class="verdict-title" id="verdictTitle"></div>
+          <div class="verdict-sub" id="verdictSub"></div>
+        </div>
+      </div>
+      <div class="grid3">
+        <div class="card stat">
+          <h3>Modelin güveni</h3>
+          <div class="big" id="confValue"></div>
+          <div class="meter"><div class="meter-fill neutral" id="confMeter"></div></div>
+          <p class="muted small" id="confNote"></p>
+        </div>
+        <div class="card stat">
+          <h3>Tehlike ciddiyeti</h3>
+          <div class="severity" id="severityScale"></div>
+          <p class="muted small" id="severityNote"></p>
+        </div>
+        <div class="card stat">
+          <h3>Ayrıntı</h3>
+          <dl class="kv" id="resultMeta"></dl>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Sorguda şüpheli sayılan unsurlar</h2>
+          <span class="hint">Vurgulu kısımlar, modelin kararını saldırı yönüne en çok iten karakter dizileridir (normalleştirilmiş metin).</span>
+        </div>
+        <pre class="highlight" id="highlighted"></pre>
+        <h3 class="sub">Modelin en etkili n-gramları</h3>
+        <div class="chips" id="topNgrams"></div>
+        <h3 class="sub">Eşleşen saldırı imzaları (kural tabanlı)</h3>
+        <div id="sigTable"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.3 MODEL PERFORMANS -->
+  <section id="screen-perf" class="screen" role="tabpanel">
+    <div class="card best" id="bestCard"></div>
+    <div class="card">
+      <div class="card-head">
+        <h2>Tüm modellerin karşılaştırması</h2>
+        <span class="hint" id="perfInfo"></span>
+      </div>
+      <div class="table-scroll"><table class="data" id="perfTable"></table></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Test metrikleri</h2>
+        <p class="muted small">Y ekseni 0,85'ten başlar; farklar küçük olduğu için tam değerler tabloda.</p>
+        <div class="chart-box"><canvas id="metricChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Hatalar (test kümesi)</h2>
+        <p class="muted small">FP: yanlış alarm, FN: kaçırılan saldırı.</p>
+        <div class="chart-box"><canvas id="errorChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>5 katlı çapraz doğrulama F1</h2>
+        <p class="muted small">Nokta: ortalama, çizgi: ± 1 standart sapma.</p>
+        <div class="chart-box"><canvas id="cvChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Tek sorgu tahmin süresi</h2>
+        <p class="muted small">Milisaniye, düşük daha iyi.</p>
+        <div class="chart-box"><canvas id="latencyChart"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Ablasyon: metin normalleştirmenin etkisi</h2>
+      <p class="muted small">Veri setindeki yapay boşluk izine karşı yapılan normalleştirmenin, boşlukları gerçekçi hale getirilmiş test kümesindeki etkisi.</p>
+      <div class="table-scroll"><table class="data" id="ablationTable"></table></div>
+    </div>
+  </section>
+
+  <!-- 4.4 ANALİZ GEÇMİŞİ -->
+  <section id="screen-history" class="screen" role="tabpanel">
+    <div class="card">
+      <div class="toolbar">
+        <input type="search" id="histSearch" placeholder="Sorgu metninde ara…" aria-label="Geçmişte ara">
+        <div class="seg" role="radiogroup" aria-label="Sonuç türü">
+          <button class="seg-btn active" data-filter="all">Tümü</button>
+          <button class="seg-btn" data-filter="sqli">SQLi</button>
+          <button class="seg-btn" data-filter="safe">Güvenli</button>
+        </div>
+        <button class="btn danger" id="clearHist">Geçmişi Temizle</button>
+      </div>
+      <p class="muted small" id="histCounts"></p>
+      <div class="table-scroll"><table class="data hist" id="histTable"></table></div>
+      <div class="empty small" id="histEmpty" hidden>Kayıt yok.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Fatma Dicle · 02240224172 · İnönü Üniversitesi Yazılım Mühendisliği · <a href="/docs" target="_blank">API dokümanı</a></footer>
+
+<dialog id="confirmDlg">
+  <form method="dialog">
+    <h3>Geçmiş tamamen silinsin mi?</h3>
+    <p id="confirmText">Bu işlem geri alınamaz.</p>
+    <div class="actions right">
+      <button class="btn" value="cancel">Vazgeç</button>
+      <button class="btn danger" value="ok">Evet, temizle</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/static/vendor/chart.umd.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

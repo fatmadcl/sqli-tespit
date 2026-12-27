@@ -1,0 +1,33 @@
+{
+  "quick_check_istemci": {
+    "n": 200,
+    "ortalama_ms": 3.016757507575676,
+    "medyan_ms": 2.9772500274702907,
+    "p95_ms": 3.4984000958502293
+  },
+  "quick_check_sunucu": {
+    "n": 200,
+    "ortalama_ms": 1.8509,
+    "medyan_ms": 1.83,
+    "p95_ms": 2.17
+  },
+  "analyze_istemci": {
+    "n": 200,
+    "ortalama_ms": 13.726740990532562,
+    "medyan_ms": 13.36444984190166,
+    "p95_ms": 15.785800060257316
+  },
+  "analyze_sunucu": {
+    "n": 200,
+    "ortalama_ms": 2.3581,
+    "medyan_ms": 2.24,
+    "p95_ms": 3.03
+  },
+  "history_listeleme_istemci": {
+    "n": 50,
+    "ortalama_ms": 19.709474029950798,
+    "medyan_ms": 18.215700052678585,
+    "p95_ms": 20.68329998292029
+  },
+  "not": "istemci: HTTP gidiş-dönüş süresi (aynı makinede); sunucu: uç nokta içindeki işlem süresi. Sorgular sqli/examples.py içindeki 24 örnekten döngüyle seçildi; history ölçümü 200 kayıt varken yapıldı."
+}
